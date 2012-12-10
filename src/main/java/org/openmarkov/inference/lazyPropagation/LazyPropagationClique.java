@@ -11,14 +11,15 @@ package org.openmarkov.inference.lazyPropagation;
 
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.List;
 
-import org.openmarkov.core.exception.NotEnoughMemoryException;
 import org.openmarkov.core.model.network.Variable;
 import org.openmarkov.core.model.network.VariableType;
 import org.openmarkov.core.model.network.potential.Potential;
+import org.openmarkov.core.model.network.potential.TablePotential;
 import org.openmarkov.core.model.network.potential.operation.DiscretePotentialOperations;
-import org.openmarkov.inference.bayesianNetwork.huginPropagation.ClusterForest;
-import org.openmarkov.inference.bayesianNetwork.huginPropagation.ClusterOfVariables;
+import org.openmarkov.inference.huginPropagation.ClusterForest;
+import org.openmarkov.inference.huginPropagation.ClusterOfVariables;
 
 
 /** Contains a set of variables. The main difference with 
@@ -61,14 +62,13 @@ public class LazyPropagationClique extends ClusterOfVariables {
 	 * @return the result
 	 * @throws NotEnoughMemoryException 
 	 * @throws Exception if there is not enough memory */
-	public Potential collectEvidence(int storageLevel) 
-			throws NotEnoughMemoryException {
+	public Potential collectEvidence(int storageLevel) {
 		
 		if (upgoingMessage != null) { // It has been calculated before
 			return upgoingMessage;
 		}
 		
-		ArrayList<Potential> potentials= lazyCollectEvidence(storageLevel); 
+		List<Potential> potentials= lazyCollectEvidence(storageLevel); 
 
 		boolean isRootClique = separatorVariables.size() == 0;
 		
@@ -116,8 +116,8 @@ public class LazyPropagationClique extends ClusterOfVariables {
 	 * @throws NotEnoughMemoryException 
 	 * @throws Exception if there is not enough memory */
 	@SuppressWarnings("unchecked")
-		private ArrayList<Potential> lazyCollectEvidence(int storageLevel) 
-				throws NotEnoughMemoryException {
+		private List<Potential> lazyCollectEvidence(int storageLevel) 
+		{
 			
 			if (lazyUpgoingMessage != null) { // It has been calculated before
 				return lazyUpgoingMessage;
@@ -126,16 +126,14 @@ public class LazyPropagationClique extends ClusterOfVariables {
 			collectEvidenceInvocations++;
 			
 			// adds the prior potentials and evidence potentials
-			ArrayList<Potential> potentials = 
-				(ArrayList<Potential>)priorPotentials.clone();
+			List<TablePotential> potentials = new ArrayList<>(priorPotentials);
 			potentials.addAll(evidencePotentials);
 			
 			// recursively invokes collectEvidence on its children
 			// and add the collected potentials
-			ArrayList<ClusterOfVariables> children = 
-				(ArrayList<ClusterOfVariables>)((Object)getChildren());
+			List<ClusterOfVariables> children = (List<ClusterOfVariables>)((Object)getChildren());
 			for (ClusterOfVariables child : children) {
-				ArrayList<Potential> childPotentialSet =
+				List<Potential> childPotentialSet =
 					((LazyPropagationClique)child)
 					.lazyCollectEvidence(storageLevel);
 				potentials.addAll(childPotentialSet);
@@ -188,16 +186,14 @@ public class LazyPropagationClique extends ClusterOfVariables {
 	@SuppressWarnings("unchecked")
 	/** @throws Exception */
 	public void distributeEvidence(int storageLevel) 
-	throws NotEnoughMemoryException {
-
+	{
 		distributeEvidenceInvocations++;
 
 		boolean isRootClique = separatorVariables.size() == 0;
 		
-		ArrayList<LazyPropagationClique> children = 
-			(ArrayList<LazyPropagationClique>) ((Object) getChildren());
-		HashMap<LazyPropagationClique,ArrayList<Potential>> lazyPotentialSets=
-			new HashMap<LazyPropagationClique,ArrayList<Potential>>();
+		List<LazyPropagationClique> children = (List<LazyPropagationClique>) ((Object) getChildren());
+		HashMap<LazyPropagationClique,List<Potential>> lazyPotentialSets=
+			new HashMap<LazyPropagationClique,List<Potential>>();
 
 		// We populate an auxiliary variable that holds children upgoingMessage's
 		for (LazyPropagationClique childClique : children) 
@@ -205,19 +201,16 @@ public class LazyPropagationClique extends ClusterOfVariables {
 				childClique,childClique.getLazyUpgoingMessage(storageLevel));
 		for (LazyPropagationClique childClique : children) {
 			// adds the prior potentials and evidence potentials
-			ArrayList<Potential> potentials = 
-				(ArrayList<Potential>)priorPotentials.clone();
+			List<Potential> potentials = new ArrayList<Potential>(priorPotentials);
 			potentials.addAll(evidencePotentials);
-			HashMap<LazyPropagationClique,ArrayList<Potential>> 
-				auxPotentialSets = 
-					(HashMap<LazyPropagationClique,ArrayList<Potential>>)
-						lazyPotentialSets.clone();
+			HashMap<LazyPropagationClique,List<Potential>> 
+				auxPotentialSets = new HashMap<>(lazyPotentialSets);
 			// The potential that has come from the child clique is discarded
 			auxPotentialSets.remove(childClique);
 			// With the remaining potentials, including the downgoingMessage the
 			// message to the child is calculated
 	
-			for (ArrayList<Potential> potentialSet : auxPotentialSets.values())
+			for (List<Potential> potentialSet : auxPotentialSets.values())
 				potentials.addAll(potentialSet);
 			if (!isRootClique)
 				potentials.addAll(lazyDowngoingMessage);
@@ -258,7 +251,7 @@ public class LazyPropagationClique extends ClusterOfVariables {
 	 * @return true if all the variables in <code>variablesList</code> are
 	 *         included in the clique variables
 	 */
-	public boolean containsAll(ArrayList<Variable> variablesList) {
+	public boolean containsAll(List<Variable> variablesList) {
 		if (clusterVariables.containsAll(variablesList)) {
 			return true;
 		}
@@ -268,8 +261,7 @@ public class LazyPropagationClique extends ClusterOfVariables {
 	/** @return lazyUpgoingMessage 
 	 * @throws NotEnoughMemoryException 
 	 * @throws Exception */
-	public ArrayList<Potential> getLazyUpgoingMessage(int storageLevel) 
-			throws NotEnoughMemoryException {
+	public List<Potential> getLazyUpgoingMessage(int storageLevel) {
 		if (lazyUpgoingMessage != null) {
 			return lazyUpgoingMessage;
 		}
@@ -287,27 +279,23 @@ public class LazyPropagationClique extends ClusterOfVariables {
 	 * marginalization
 	 */
 	@SuppressWarnings("unchecked")
-	public boolean needsMarginalization(Potential singlePotential, 
-			ArrayList<Variable> cliqueVariables) {
+	public boolean needsMarginalization(Potential singlePotential,
+			List<Variable> cliqueVariables) {
 		// We identify the relevant potentials for marginalization: 
 		// that means: those containing variables that are not in the
 		// separator or evidence variables
 		// The remaining potentials are passed without transformation
 		//We find which variables could make marginalization necessary 
 		// First non separator Variables
-		ArrayList<Variable> needToMarginalizeVariables = 
-				(ArrayList<Variable>)cliqueVariables.clone();
+		List<Variable> needToMarginalizeVariables = new ArrayList<>(cliqueVariables);
 		needToMarginalizeVariables.removeAll(separatorVariables);
 		// Then Evidence Variables
 		for (Potential evidencePotential: evidencePotentials) {
-			needToMarginalizeVariables.addAll(
-					(ArrayList<Variable>)
-						evidencePotential.getVariables().clone());
+			needToMarginalizeVariables.addAll(new ArrayList<> (evidencePotential.getVariables()));
 		}	
 		//If any of these variables is contained in the potential 
 		// then this potential is added to potentialsToMarginalize
-		ArrayList<Variable> singlePotentialVariables=(ArrayList<Variable>)
-				singlePotential.getVariables().clone();
+		List<Variable> singlePotentialVariables= new ArrayList<>(singlePotential.getVariables());
 		singlePotentialVariables.retainAll(needToMarginalizeVariables);
 		return !singlePotentialVariables.isEmpty();
 	}
