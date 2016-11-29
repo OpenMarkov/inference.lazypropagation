@@ -53,14 +53,8 @@
 		<dependencies>
 			<dependency>
 				<groupId>org.openmarkov</groupId>
-				<artifactId>org.openmarkov.core</artifactId>
-				<version>0.0.1-SNAPSHOT</version>
-			</dependency>
-
-			<dependency>
-				<groupId>org.openmarkov</groupId>
 				<artifactId>org.openmarkov.inference.huginPropagation</artifactId>
-				<version>0.0.1</version>
+				<version>0.1.6-SNAPSHOT</version>
 			</dependency>
 
 			<dependency>
