@@ -58,7 +58,6 @@ public class LazyPropagationClique extends ClusterOfVariables {
 	 * @param storageLevel If its value is 2 the collected evidence is 
 	 * stored in the <code>posteriorPotential</code> without been marginalized.
 	 * @return the result
-	 * @throws NotEnoughMemoryException 
 	 * @throws Exception if there is not enough memory */
 	public Potential collectEvidence(int storageLevel) {
 		
@@ -111,7 +110,6 @@ public class LazyPropagationClique extends ClusterOfVariables {
 	 * @param storageLevel If its value is 2 the collected evidence is 
 	 * stored in the <code>posteriorPotential</code> without been marginalized.
 	 * @return the result
-	 * @throws NotEnoughMemoryException 
 	 * @throws Exception if there is not enough memory */
 	@SuppressWarnings("unchecked")
 		private List<Potential> lazyCollectEvidence(int storageLevel) 
@@ -257,7 +255,6 @@ public class LazyPropagationClique extends ClusterOfVariables {
 	}
 
 	/** @return lazyUpgoingMessage 
-	 * @throws NotEnoughMemoryException 
 	 * @throws Exception */
 	public List<Potential> getLazyUpgoingMessage(int storageLevel) {
 		if (lazyUpgoingMessage != null) {

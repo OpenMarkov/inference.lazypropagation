@@ -32,12 +32,7 @@ import org.openmarkov.inference.huginPropagation.ClusterPropagation;
  * @author fjdiez
  * @version 1.0
  * @since OpenMarkov 1.0
- * @see openmarkov.graphs.Graph
- * @see openmarkov.inference.heuristics.CanoMoralElimination
- * @see openmarkov.networks.EvidenceCase
- * @see openmarkov.networks.Finding
- * @see openmarkov.inference.hugin
- * @see openmarkov.inference.hugin.HuginPropagation */
+ * */
 public class LazyPropagation extends ClusterPropagation {
 
     // Constructor
@@ -93,7 +88,7 @@ public class LazyPropagation extends ClusterPropagation {
      * @throws WrongCriterionException 
      * @throws NonProjectablePotentialException 
      * @throws DoEditException 
-     * @throws NotEnoughMemoryException */
+	 * */
     protected ClusterForest createForest(
     		ProbNet markovNet, PNESupport pNESupport) 
     throws NotEnoughMemoryException, DoEditException, 

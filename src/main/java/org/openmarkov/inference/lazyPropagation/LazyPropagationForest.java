@@ -41,9 +41,6 @@ import org.openmarkov.inference.bayesianNetwork.huginPropagation.ClusterOfVariab
  * @author fjdiez
  * @version 1.0
  * @since OpenMarkov 1.0
- * @see openmarkov.inference.ClusterForest
- * @see openmarkov.inference.lazy.LazyPropagationClique
- * @see openmarkov.inference.heuristics.EliminationHeuristic
  * @version 1.0 */
 public class LazyPropagationForest extends ClusterForest {
 	
@@ -67,12 +64,11 @@ public class LazyPropagationForest extends ClusterForest {
 	/** The <code>ProbNet</code> received will be destroyed
 	 * @param markovNet <code>ProbNet</code> 
 	 * @param heuristic <code>EliminationHeuristic</code> 
-	 * @param logFile <code>LogFile</code>
-	 * @param pNESupport <code>PNESupport</code> 
+	 * @param pNESupport <code>PNESupport</code>
 	 * @throws WrongCriterionException 
 	 * @throws NonProjectablePotentialException 
 	 * @throws DoEditException 
-	 * @throws NotEnoughMemoryException */
+	 * */
 	public LazyPropagationForest(ProbNet markovNet, 
 			EliminationHeuristic heuristic, PNESupport pNESupport) 
 	throws NotEnoughMemoryException, DoEditException, 
@@ -106,14 +102,12 @@ public class LazyPropagationForest extends ClusterForest {
 	 * @param markovNet <code>ProbNet</code>
 	 * @param heuristic <code>EliminationHeuristic</code>
 	 * @param queryNodes <code>ArrayList</code> of <code>extends Node</code>
-	 * @param logFile <code>LogFile</code>
-	 * @param pNESupport <code>PNESupport</code> 
+	 * @param pNESupport <code>PNESupport</code>
 	 * @throws WrongCriterionException 
 	 * @throws NonProjectablePotentialException 
 	 * @throws CanNotDoEditException 
 	 * @throws ConstraintViolationException 
-	 * @throws NotEnoughMemoryException 
-	 * @throws DoEditException */ 
+	 * @throws DoEditException */
 	@SuppressWarnings("unchecked")
 	public LazyPropagationForest(ProbNet markovNet, 
 			EliminationHeuristic heuristic,
@@ -154,9 +148,6 @@ public class LazyPropagationForest extends ClusterForest {
 		}
 	}
 
-	// Methods
-	/** @see openmarkov.graphs.Graph#getLinks()
-	 * @return <code>ArrayList</code> of <code>Link</code> */
 	public ArrayList<Link> getLinks() {
 		return null;  // because links are implicit
 	}
