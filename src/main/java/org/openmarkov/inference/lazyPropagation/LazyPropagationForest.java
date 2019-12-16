@@ -75,9 +75,9 @@ public class LazyPropagationForest extends ClusterForest {
 	 * @param markovNet  <code>ProbNet</code>
 	 * @param heuristic  <code>EliminationHeuristic</code>
 	 * @param pNESupport <code>PNESupport</code>
-	 * @throws WrongCriterionException
-	 * @throws NonProjectablePotentialException
-	 * @throws DoEditException
+	 * @throws WrongCriterionException WrongCriterionException
+	 * @throws NonProjectablePotentialException NonProjectablePotentialException
+	 * @throws DoEditException DoEditException
 	 */
 	public LazyPropagationForest(ProbNet markovNet, EliminationHeuristic heuristic, PNESupport pNESupport)
 			throws NotEnoughMemoryException, DoEditException, NonProjectablePotentialException,
@@ -110,13 +110,13 @@ public class LazyPropagationForest extends ClusterForest {
 	 *
 	 * @param markovNet  <code>ProbNet</code>
 	 * @param heuristic  <code>EliminationHeuristic</code>
-	 * @param queryNodes <code>ArrayList</code> of <code>extends Node</code>
+	 * @param queryNodes <code>ArrayList</code> of <code>extends Node</code>. <code>queryNodes</code>
+	 *                      must have at least one node.
 	 * @param pNESupport <code>PNESupport</code>
-	 * @throws WrongCriterionException
-	 * @throws NonProjectablePotentialException
-	 * @throws ConstraintViolationException
-	 * @throws DoEditException
-	 * @argCondition <code>queryNodes</code> must have at least one node
+	 * @throws WrongCriterionException WrongCriterionException
+	 * @throws NonProjectablePotentialException NonProjectablePotentialException
+	 * @throws ConstraintViolationException ConstraintViolationException
+	 * @throws DoEditException DoEditException
 	 */
 	@SuppressWarnings("unchecked") public LazyPropagationForest(ProbNet markovNet, EliminationHeuristic heuristic,
 			ArrayList<Node> queryNodes, PNESupport pNESupport)
@@ -236,7 +236,7 @@ public class LazyPropagationForest extends ClusterForest {
 	 * @param markovNet  This <code>markovNet</code> will be destroyed
 	 * @param heuristic  <code>EliminationHeuristic</code>
 	 * @param queryNodes <code>ArrayList</code> of <code>Node</code>
-	 * @throws Exception
+	 * @throws Exception Exception
 	 */
 	@SuppressWarnings("unused") private ClusterForest createForest(ProbNet markovNet, EliminationHeuristic heuristic,
 			ArrayList<Node> queryNodes) throws Exception {

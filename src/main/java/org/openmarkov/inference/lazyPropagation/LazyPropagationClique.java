@@ -46,7 +46,7 @@ public class LazyPropagationClique extends ClusterOfVariables {
 	// Constructor
 
 	/**
-	 * @param cliqueVariables
+	 * @param cliqueVariables cliqueVariables
 	 */
 	public LazyPropagationClique(ClusterForest clusterForest, ArrayList<Variable> cliqueVariables,
 			ArrayList<Variable> separatorVariables) {
@@ -64,7 +64,6 @@ public class LazyPropagationClique extends ClusterOfVariables {
 	 * @param storageLevel If its value is 2 the collected evidence is
 	 *                     stored in the <code>posteriorPotential</code> without been marginalized.
 	 * @return the result
-	 * @throws Exception if there is not enough memory
 	 */
 	public Potential collectEvidence(int storageLevel) {
 
@@ -113,7 +112,6 @@ public class LazyPropagationClique extends ClusterOfVariables {
 	 * @param storageLevel If its value is 2 the collected evidence is
 	 *                     stored in the <code>posteriorPotential</code> without been marginalized.
 	 * @return the result
-	 * @throws Exception if there is not enough memory
 	 */
 	@SuppressWarnings("unchecked") private List<Potential> lazyCollectEvidence(int storageLevel) {
 
@@ -237,7 +235,6 @@ public class LazyPropagationClique extends ClusterOfVariables {
 
 	/**
 	 * @return lazyUpgoingMessage
-	 * @throws Exception
 	 */
 	public List<Potential> getLazyUpgoingMessage(int storageLevel) {
 		if (lazyUpgoingMessage != null) {
@@ -247,7 +244,7 @@ public class LazyPropagationClique extends ClusterOfVariables {
 	}
 
 	/**
-	 * @param potentialSet
+	 * @param potentialSet potentialSet
 	 */
 	protected void setLazyDowngoingPotential(ArrayList<Potential> potentialSet) {
 		lazyDowngoingMessage = potentialSet;

@@ -43,8 +43,8 @@ public class LazyPropagation extends ClusterPropagation {
 	 *                   applied
 	 * @param heuristic  <code>EliminationHeuristic</code>
 	 * @param pNESupport <code>PNESupport</code>
-	 * @throws ConstraintViolationException
-	 * @throws NotEvaluableNetworkException
+	 * @throws ConstraintViolationException ConstraintViolationException
+	 * @throws NotEvaluableNetworkException NotEvaluableNetworkException
 	 */
 	public LazyPropagation(ProbNet probNet, EliminationHeuristic heuristic, PNESupport pNESupport)
 			throws ConstraintViolationException, NotEvaluableNetworkException {
@@ -85,9 +85,9 @@ public class LazyPropagation extends ClusterPropagation {
 	 *
 	 * @param markovNet The ProbNet will be destroyed
 	 * @return A <code>LazyForest</code>
-	 * @throws WrongCriterionException
-	 * @throws NonProjectablePotentialException
-	 * @throws DoEditException
+	 * @throws WrongCriterionException WrongCriterionException
+	 * @throws NonProjectablePotentialException NonProjectablePotentialException
+	 * @throws DoEditException DoEditException
 	 */
 	protected ClusterForest createForest(ProbNet markovNet, PNESupport pNESupport)
 			throws NotEnoughMemoryException, DoEditException, NonProjectablePotentialException,
