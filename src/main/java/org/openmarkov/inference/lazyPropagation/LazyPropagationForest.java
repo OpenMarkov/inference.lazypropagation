@@ -114,7 +114,6 @@ public class LazyPropagationForest extends ClusterForest {
 	 * @param pNESupport <code>PNESupport</code>
 	 * @throws WrongCriterionException
 	 * @throws NonProjectablePotentialException
-	 * @throws CanNotDoEditException
 	 * @throws ConstraintViolationException
 	 * @throws DoEditException
 	 * @argCondition <code>queryNodes</code> must have at least one node
